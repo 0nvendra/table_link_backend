@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package itemingredient;
+
+option go_package = "github.com/tablelink/backend/proto/generated";
+
+service ItemIngredientService {
+  rpc DeleteByItemID(DeleteByItemIDRequest) returns (DeleteByItemIDResponse);
+  rpc AddItemIngredients(AddItemIngredientsRequest) returns (AddItemIngredientsResponse);
+  rpc GetIngredientsByItemID(GetIngredientsByItemIDRequest) returns (GetIngredientsByItemIDResponse);
+}
+
+message DeleteByItemIDRequest {
+  string uuid_item = 1;
+}
+
+message DeleteByItemIDResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message AddItemIngredientsRequest {
+  string uuid_item = 1;
+  repeated string uuid_ingredients = 2;
+}
+
+message AddItemIngredientsResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message GetIngredientsByItemIDRequest {
+  string uuid_item = 1;
+}
+
+message IngredientInfo {
+  string uuid = 1;
+  string name = 2;
+  bool cause_alergy = 3;
+  int32 type = 4;
+  int32 status = 5;
+}
+
+message GetIngredientsByItemIDResponse {
+  repeated IngredientInfo ingredients = 1;
+}
